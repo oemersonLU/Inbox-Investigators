@@ -11,14 +11,14 @@ window.II_CONFIG = {
        of this same repository, leave this as "app/index.html".
      - If the program is hosted somewhere else (Render, a second
        GitHub Pages repo, etc.), paste its full https:// link here. */
-  appUrl: "app/index.html",
+  appUrl: "https://inboxinvestigator.onrender.com/",
   /* Example for a Python app hosted on Render:
      appUrl: "https://inbox-investigator.onrender.com/",          */
 
   /* Shared code word for handing access to a separately hosted
      Python app. Put the SAME value in the app's
      II_HANDOFF_SECRET environment variable. Change it! */
-  appHandoffSecret: "change-this-to-a-long-random-phrase",
+  appHandoffSecret: "ValorantApexLegendsSilver2PeakGold2Peak",
 
   /* true = coursework test mode (Test mode button visible, and a
      separately hosted app re-checks access every minute so
