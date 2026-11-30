@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening Inbox Investigator…</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="launch">
+  <main style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem">
+    <div>
+      <div style="font-size:3rem">🔍</div>
+      <h2>Checking your access…</h2>
+      <p class="muted" id="msg">One moment while we open Inbox Investigator.</p>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    /* Access gate: only signed-in accounts with an active subscription
+       or an unexpired one-time demo are sent on to the app. */
+    (async function () {
+      const u = II.currentUser();
+      if (!u) { location.replace("login.html?next=launch.html"); return; }
+      if (!II.hasAccess(u)) { location.replace("account.html?expired=1"); return; }
+      const app = II_CONFIG.appUrl;
+      if (/^https?:\/\//i.test(app)) {
+        // App hosted elsewhere (e.g. Python on Render): hand over a signed access pass.
+        try {
+          const pass = await II.makeAccessPass(u);
+          const base = app.endsWith("/") ? app : app + "/";
+          const back = new URLSearchParams(location.search).get("next") || "/";
+          location.replace(base + "ii-access?pass=" + encodeURIComponent(pass) + "&next=" + encodeURIComponent(back));
+        } catch (e) {
+          document.getElementById("msg").textContent = "Couldn't open the app: " + e.message;
+        }
+        return;
+      }
+      setTimeout(function () { location.replace(app); }, 400);
+    })();
+  </script>
+</body>
+</html>

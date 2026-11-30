@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Inbox Investigators</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+
+  <div class="layout">
+    <aside class="ad-rail" aria-label="Advertisements"></aside>
+    <main>
+      <div class="auth-wrap">
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="active" data-tab="signin" role="tab">Sign in</button>
+            <button type="button" data-tab="register" role="tab">Create account</button>
+          </div>
+
+          <form id="signin-form" novalidate>
+            <h2>Welcome back</h2>
+            <p class="muted small">Subscribers go straight to Inbox Investigator after signing in.</p>
+            <div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="username" required></div>
+            <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password" required></div>
+            <p class="form-error" id="si-error" aria-live="polite"></p>
+            <button class="btn btn-amber btn-block" type="submit">Sign in</button>
+          </form>
+
+          <form id="register-form" novalidate hidden>
+            <h2>Create your account</h2>
+            <p class="muted small">You need an account to start the free demo or subscribe.</p>
+            <div class="field"><label for="r-name">Full name</label><input id="r-name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="r-email">Email</label><input id="r-email" type="email" autocomplete="username" required></div>
+            <div class="field-row">
+              <div class="field"><label for="r-pass">Password</label><input id="r-pass" type="password" autocomplete="new-password" minlength="8" required></div>
+              <div class="field"><label for="r-pass2">Confirm password</label><input id="r-pass2" type="password" autocomplete="new-password" required></div>
+            </div>
+            <p class="small muted" style="margin-top:-.5rem">At least 8 characters.</p>
+            <label class="check"><input type="checkbox" id="r-nl"> Send me the free Phishing Red Flags checklist and occasional scam alerts (optional)</label>
+            <p class="form-error" id="r-error" aria-live="polite"></p>
+            <button class="btn btn-amber btn-block" type="submit">Create account</button>
+          </form>
+        </div>
+        <p class="small muted" style="text-align:center;margin-top:1rem">Test-mode store: accounts are saved in this browser only. Use a password you don't use anywhere else.</p>
+      </div>
+    </main>
+    <aside class="ad-rail" aria-label="Advertisements"></aside>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+  (function () {
+    const II = window.II, UI = window.IIUI;
+    const params = new URLSearchParams(location.search);
+    const rawNext = params.get("next") || "";
+    // Only allow redirects to pages on this site
+    const next = /^[a-z0-9_-]+\.html(\?[^#]*)?$/i.test(rawNext) ? rawNext : "";
+
+    function goAfterAuth(user) {
+      if (II.hasAccess(user)) { location.replace("launch.html"); return; }   // subscribers go straight to the app
+      if (next) location.replace(next + (next.includes("?") ? "&" : "?") + "from=login");
+      else location.replace("subscribe.html");
+    }
+
+    // already signed in?
+    const existing = II.currentUser();
+    if (existing && !params.get("switch")) { goAfterAuth(existing); return; }
+
+    const tabs = document.querySelectorAll("[data-tab]");
+    function show(which) {
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === which));
+      document.getElementById("signin-form").hidden = which !== "signin";
+      document.getElementById("register-form").hidden = which !== "register";
+    }
+    tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.tab)));
+    if (params.get("mode") === "register") show("register");
+
+    document.getElementById("signin-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("si-error"); err.textContent = "";
+      try {
+        const u = await II.signIn(document.getElementById("si-email").value, document.getElementById("si-pass").value);
+        UI.toast("Signed in. Welcome back, " + u.name.split(" ")[0] + "!", "good");
+        setTimeout(() => goAfterAuth(u), 500);
+      } catch (ex) { err.textContent = ex.message; }
+    });
+
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("r-error"); err.textContent = "";
+      const p1 = document.getElementById("r-pass").value, p2 = document.getElementById("r-pass2").value;
+      if (p1 !== p2) { err.textContent = "Passwords don't match."; return; }
+      try {
+        const nl = document.getElementById("r-nl").checked;
+        const u = await II.register({ name: document.getElementById("r-name").value, email: document.getElementById("r-email").value, password: p1, newsletter: nl });
+        if (nl) UI.sendForm({ _subject: "Inbox Investigators — newsletter sign-up (new account)", email: u.email, message: "Opted in when creating an account." });
+        UI.toast("Account created. Welcome, " + u.name.split(" ")[0] + "!", "good");
+        setTimeout(() => goAfterAuth(u), 500);
+      } catch (ex) { err.textContent = ex.message; }
+    });
+  })();
+  </script>
+</body>
+</html>

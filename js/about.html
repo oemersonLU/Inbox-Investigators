@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the Product | Inbox Investigator Phishing Detector</title>
+  <meta name="description" content="Inbox Investigator was built by Olivia Emerson and Nolan Clark as a CIS 321 cybersecurity project: a machine-learning phishing detector with a confidence score.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <div class="layout">
+    <aside class="ad-rail" aria-label="Advertisements"></aside>
+
+    <main>
+      <div class="eyebrow">About the product</div>
+      <h1>Made by two students who got tired of scam emails.</h1>
+      <p class="muted" style="max-width:68ch;font-size:1.08rem">Inbox Investigator was designed and built by <b>Olivia Emerson</b> and <b>Nolan Clark</b> as their team project for <b>CIS 321</b> (cybersecurity concentration) at Lander University in Fall 2026. Inbox Investigators — the company and this store — is the business side of the same project, developed for <b>CIS 250</b>.</p>
+
+      <!-- Edit the two bios below to add your own details (year, major, role on the project, interests). -->
+      <section class="section">
+        <div class="team">
+          <div class="card">
+            <div class="avatar">OE</div>
+            <h3>Olivia Emerson</h3>
+            <p class="small muted">Co-creator · Cybersecurity concentration</p>
+            <p>Olivia co-designed Inbox Investigator's requirements and machine-learning approach, and built the Inbox Investigators venture — marketing plan, customer personas, and this storefront.</p>
+          </div>
+          <div class="card">
+            <div class="avatar">NC</div>
+            <h3>Nolan Clark</h3>
+            <p class="small muted">Co-creator · Cybersecurity concentration</p>
+            <p>Nolan co-designed Inbox Investigator's requirements, data pipeline and classifier, helping turn a research question about phishing detection into a working prototype.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">The work</div>
+        <h2>What's under the hood</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🧠 Machine-learning classifier</h3>
+            <p class="muted">Each email is cleaned up (preprocessed), turned into features with natural-language processing, and classified as phishing or legitimate by a trained model. The model was trained and tested on a labeled Kaggle phishing email dataset of more than 16,000 emails, with a target F1 score above 95%.</p>
+          </div>
+          <div class="card">
+            <h3>📈 Confidence you can read</h3>
+            <p class="muted">Every result includes a 0–100% confidence score. Low-confidence results are labeled <b>uncertain — needs review</b> rather than forced into a guess, and misclassifications are logged so the model can be improved.</p>
+          </div>
+          <div class="card">
+            <h3>⚖️ Checked for fairness</h3>
+            <p class="muted">Scam emails often have typos, but so do honest emails from non-native English writers. The team evaluates false-positive rates across writing styles so the tool doesn't unfairly flag people for how they write.</p>
+          </div>
+          <div class="card">
+            <h3>🔒 Privacy by design</h3>
+            <p class="muted">Inbox Investigator doesn't connect to your email provider or read your inbox. You decide exactly which email to check.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Project timeline</div>
+        <h2>From research question to product</h2>
+        <div class="timeline">
+          <div><b>Milestone 1 — Proposal &amp; literature review (Sept)</b><br><span class="muted">Defined the problem and reviewed ten research papers on phishing detection.</span></div>
+          <div><b>Milestone 2 — Requirements definition (Oct)</b><br><span class="muted">Functional and security requirements, use cases, data-flow diagrams and the data model.</span></div>
+          <div><b>CIS 250 — Venture &amp; marketing strategy (Nov)</b><br><span class="muted">Customer personas, search keywords, ad plan, email campaign and this subscription storefront.</span></div>
+          <div><b>Milestone 4 — Final paper, prototype &amp; client pitch (Dec)</b><br><span class="muted">IEEE-format paper, the working prototype, and a pitch to a client panel.</span></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div><h2>See it for yourself.</h2><p style="margin:.3rem 0 0">One free week of full access — no card required.</p></div>
+        <a class="btn" href="subscribe.html#demo">Start my free week</a>
+      </section>
+    </main>
+
+    <aside class="ad-rail" aria-label="Advertisements"></aside>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
